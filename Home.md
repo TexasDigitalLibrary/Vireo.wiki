@@ -2,8 +2,6 @@ Vireo is a turnkey Electronic Thesis and Dissertation (ETD) Management System de
 
 Vireo provides students the ability to submit their digital theses and dissertations via a simple online interface. Graduate offices can use Vireo to manage the ETD submission and approval process. 
 
-For more information on Vireo, visit the [Vireo Users Group blog]("http://blogs.tdl.org/vireo/"). 
-
 ### Getting Started  ###
 
 - [[Install]] Vireo
