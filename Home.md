@@ -13,8 +13,8 @@ For more information on Vireo, visit the [Vireo Users Group blog]("http://blogs.
 
 ### Getting Help ###
 
-- [Vireo Users Group blog]("http://blogs.tdl.org/vireo/")
-- [Play framework 1.2.5]("http://www.playframework.org/documentation/1.2.5/home") documentation
+- [Vireo Users Group blog](http://blogs.tdl.org/vireo/)
+- [Play framework 1.2.5](http://www.playframework.org/documentation/1.2.5/home) documentation
 
 ### Contribute ###
 
