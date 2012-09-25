@@ -1,19 +1,19 @@
 This is the installation guide for Vireo an Electronic Thesis and Dissertation Submittal system using a Java / Spring Framework / Play Framework technology stack. This guide covers installing vireo 1.8 in a production level environment. To simplify the first draft of the document it is assumed that a UNIX like operating system like Linux or OS X is being used with a Postgresql database. These are not technically requirements, however the application has not been tested under alternative deployment scenarios. 
 
 ## Prerequisites ##
- 1. **Java 1.5 or higher** 
+ 1. **[Java](http://www.oracle.com/us/technologies/java/)** 1.5 or higher
 
   Download Java JDK from [Oracle's website](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Other Java implementations may work as well.
 
- 2. PostgreSQL 9.0 or higher
+ 2. **[PostgreSQL](http://www.postgresql.org/)** 8.4, 9.1 or higher
 
   While other relational database are supported, these instructions only cover using PostgreSQL. [Download and install](http://www.postgresql.org/) the latest version of PostgreSQL. 
 
- 3. Python 2.4 or higher
+ 3. **[Python](http://www.python.org/)** 2.4 or higher
   
   You're operating system probably has Python pre-loaded. If not please [download and install python](http://www.python.org/download/) at least version 2.4. 
 
- 4. Play! framework 1.2.5
+ 4. **[Play! framework](http://www.playframework.org/)** 1.2.5 *(but not 2.x)*
   
   Vireo uses the Play! framework which provides development framework and embedded webserver. [Download and install](http://www.playframework.org/download) Play 1.2.5. Uncompress the zip file and place in your path. Vireo does not yet support version 2.x of the Play Framework but we intend to sometime in the future.
 
