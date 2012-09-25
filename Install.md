@@ -1,27 +1,71 @@
-## Prerequisites  ##
+This is the installation guide for Vireo an Electronic Thesis and Dissertation Submittal system using a Java / Spring Framework / Play Framework technology stack. This guide covers installing vireo 1.8 in a production level environment. To simplify the first draft of the document it is assumed that a UNIX like operating system like Linux or OS X is being used with a Postgresql database. These are not technically requirements, however the application has not been tested under alternative deployment scenarios. 
 
-### UNIX, Linux, or OS X ###
+## Prerequisites ##
+ 1. **Java 1.5 or higher** 
 
-The Vireo codebase has been tested on OS X, Ubuntu and Red Hat Enterprise Linux. While it is possible to run Vireo in a Microsoft Windows environment, these instructions will not cover Windows installation or usage.
+  Download Java JDK from [Oracle's website](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Other Java implementations may work as well.
 
-### Oracle Java JDK 6 ###
+ 2. PostgreSQL 9.0 or higher
 
-Download Java JDK 6 from [Oracle's Web site](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Only Oracle Java has been tested and is known to work correctly. Other Javas (OpenJDK etc) might cause problems. 
+  While other relational database are supported, these instructions only cover using PostgreSQL. [Download and install](http://www.postgresql.org/) the latest version of PostgreSQL. 
 
-### Play framework 1.2.5 ###
+ 3. Python 2.4 or higher
+  
+  You're operating system probably has Python pre-loaded. If not please [download and install python](http://www.python.org/download/) at least version 2.4. 
 
-**Note** Play version 2 is not yet supported. We hope to move to Play 2 for later releases of Vireo.
+ 4. Play! framework 1.2.5
+  
+  Vireo uses the Play! framework which provides development framework and embedded webserver. [Download and install](http://www.playframework.org/download) Play 1.2.5. Uncompress the zip file and place in your path. Vireo does not yet support version 2.x of the Play Framework but we intend to sometime in the future.
 
-To download Play, visit the [releases index at playframework.org](http://download.playframework.org/releases/) and select the package named `play-1.2.5.zip`. 
 
-To install, extract the archive, add the `play` command to your `PATH` and make sure it is executable.
+## Installation ##
 
-### Relational Database (PostgreSQL) ###
+### 1) Download ###
 
-- Generic: Download PostgreSQL from [postgresql.org](http://www.postgresql.org) and follow the installation instructions. 
-- Ubuntu: Install PosgreSQL from the official repositories.  
+Download from Vireo 1.8 from our [github download page](https://github.com/TexasDigitalLibrary/Vireo/downloads). Next uncompress the project where you normally deeply web projects from. It is a best practice to create a separate webserver only user for Vireo to run as. If you are following that practice then you should also change the permissions of the uncompressed vireo over to that user.
 
-        sudo apt-get install postgresql
-        
-- OS X: There are several options for Mac installations; we recommend using [Homebrew](http://russbrooks.com/2010/11/25/install-postgresql-9-on-os-x) or the new [Postgres.app](http://postgresapp.com/).
-- Find [detailed instructions](http://wiki.postgresql.org/wiki/Detailed_installation_guides) on the PosgreSQL Wiki.
+### 2) Database ###
+
+You need to create a database user and establish the schema for Vireo. 
+
+    // Create the database user vireo. This will ask you to set a password for the user.
+    createuser -DSRP vireo
+    
+    // Create the vireo database owned by the user vireo
+    createdb -U vireo -E UNICODE -h localhost vireo
+    
+    // Create the schema & indexes
+    psql -U vireo vireo < [vireo]/conf/sql/postgresql/schema.sql
+    psql -U vireo vireo < [vireo]/conf/sql/postgresql/indexes.sql
+
+
+### 3) Configuration ###
+
+Next you need to configure the application. There are [many configuration settings][Configuration] that are available to adjust for each install. However at a minimum you need to adjust the following:
+
+- **Database connectivity**: `db`, `db.user`, `db.pass`
+- **Assetstore paths**: `attachments.path`, `index.path`, `deposits.path`
+- **Mail settings**: `mail.smtp.host`, `mail.from`, `mail.replyto`
+
+### 4) Upgrade ###
+
+If you are upgrading from a previous version of Vireo then you need to take [special steps to migrate your data](https://github.com/TexasDigitalLibrary/vireo-data-migration). If not, then you can safely skip this step. Version of vireo prior to 1.8 were based on a different technology stack using DSpace as a core component. With Vireo 1.8 the application has been completely re-written using a different completely different database and filesystem layout. This makes migrating data difficult. Fortunately there are a set of scripts that you can use to extract data out of your old vireo and import it into your new 1.8 version of Vireo. Good luck!
+
+### 5) Framework ###
+
+Next you need to prepare Vireo to be able to run by downloading any dependencies the application has and establishing a secrete key for the application. If the `play` command is not available make sure you have installed the Play framework and added it to your PATH.
+
+    // Download library dependencies
+    play deps --sync
+    
+    // Generate a random key
+    play secret
+
+## Deployment Options ##
+
+TODO:
+- Directly under play
+- Using tomcat
+- Apache Proxy
+- Shibboleth 
+
