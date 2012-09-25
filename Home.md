@@ -5,8 +5,6 @@ Vireo provides students the ability to submit their digital theses and dissertat
 ### Getting Started  ###
 
 - [[Install]] Vireo
-- [[Upgrade]] a previous installation
-- [[Data Migration]]
 - [[Configuration]]  
 
 ### Getting Help ###
