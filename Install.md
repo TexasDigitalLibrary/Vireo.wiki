@@ -1,4 +1,4 @@
-This is the installation guide for Vireo an Electronic Thesis and Dissertation Submittal system using a Java / Spring Framework / Play Framework technology stack. This guide covers installing vireo 1.8 in a production level environment. To simplify the first draft of the document it is assumed that a UNIX like operating system like Linux or OS X is being used with a Postgresql database. These are not technically requirements, however the application has not been tested under alternative deployment scenarios. 
+This is the installation guide for [Vireo an Electronic Thesis and Dissertation Submittal System](https://github.com/TexasDigitalLibrary/Vireo) using a [Java](http://www.oracle.com/technetwork/java/index.html) / [Spring Framework](http://www.springsource.org/spring-framework) / [Play Framework](http://www.playframework.org/) technology stack. This guide covers installing vireo 1.8 in a production level environment and offers several deployment options.
 
 ## Prerequisites ##
  1. **[Java](http://www.oracle.com/us/technologies/java/)** 1.5 or higher
@@ -9,24 +9,29 @@ This is the installation guide for Vireo an Electronic Thesis and Dissertation S
 
   While other relational database are supported, these instructions only cover using PostgreSQL. [Download and install](http://www.postgresql.org/) the latest version of PostgreSQL. 
 
+  Alternatively you may use other relation databases. Vireo has also been tested on [Mysql](http://www.mysql.com) 5.5, and theoretically should work on any database that is [supported by Hibernate](https://community.jboss.org/wiki/SupportedDatabases2). However the developers are not aware of anyone who uses a non-postgresql database or intends to use one in the future.
+
  3. **[Python](http://www.python.org/)** 2.4 or higher
   
-  You're operating system probably has Python pre-loaded. If not please [download and install python](http://www.python.org/download/) at least version 2.4. 
+  Most operating systems have python pre-installed. If not please [download and install](http://www.python.org/download/) Python 2.4 or higher. 
 
  4. **[Play! framework](http://www.playframework.org/)** 1.2.5 *(but not 2.x)*
   
-  Vireo uses the Play! framework which provides development framework and embedded webserver. [Download and install](http://www.playframework.org/download) Play 1.2.5. Uncompress the zip file and place in your path. Vireo does not yet support version 2.x of the Play Framework but we intend to sometime in the future.
+  Vireo uses the Play! framework which provides development framework and embedded webserver. [Download and install](http://www.playframework.org/download) Play 1.2.5. Uncompress the zip file and place in your path. Vireo does not yet support version 2.x of the Play Framework but we hope to migrate to this version in the future.
 
 
 ## Installation ##
 
 ### 1) Download ###
 
-Download from Vireo 1.8 from our [github download page](https://github.com/TexasDigitalLibrary/Vireo/downloads). Next uncompress the project where you normally deeply web projects from. It is a best practice to create a separate webserver only user for Vireo to run as. If you are following that practice then you should also change the permissions of the uncompressed vireo over to that user.
+Download from Vireo 1.8 from our [github download page](https://github.com/TexasDigitalLibrary/Vireo/downloads). Next uncompress the project where you normally deploy web projects from. It is a best practice to create a separate webserver only user for Vireo to run as. If you are following that practice then you should also change the permissions of the uncompressed vireo over to that user.
+
+    wget (https://github.com/TexasDigitalLibrary/Vireo/downloads/vireo-1.8.zip) vireo-1.8.zip
+    unzip vireo-1.8.zip
 
 ### 2) Database ###
 
-You need to create a database user and establish the schema for Vireo. 
+You need to create a database user and establish the schema for Vireo. If you are using PostgreSQL you can follow the directions below. Otherwise consult you documentation with your database for information on how to create users and a database. Schemas for additional databases are available in `[vireo]/conf/sql/[database]/schema.sql`.
 
     // Create the database user vireo. This will ask you to set a password for the user.
     createuser -DSRP vireo
@@ -66,9 +71,9 @@ Next you need to prepare Vireo to be able to run by downloading any dependencies
 There are several different ways you can deploy Vireo into production environments. This section will attempt to give you guidance on the possible options available and how to go about configuring these scenarios.
 
 ### Play Standalone Webserver (Recommended) ###
-Vireo, built onto of the Play Framework, has a stand alone webserver embedded. The included webserver is based upon [Netty](https://netty.io/) and has been customized and pre-configured to design model offered by the play framework. For example, play (and hence vireo) is completely stateless; meaning there is no in memory state persisted between HTTP requests. Using a customized version of netty allows the standard servlet session handling to be excluded. There are also customizations to the thread handling to better optimize for the asynchronous nature of Vireo. 
+Vireo, built onto of the Play Framework, has a stand alone webserver embedded. The included webserver is based upon [Netty](https://netty.io/) and has been customized and pre-configured to offer the maximum optimization for play-based applications. For example, Vireo is completely stateless; meaning there is no in memory state persisted between HTTP requests. Using a customized version of Netty allows the standard servlet session handling to be excluded thus eliminating un-needed resources. There are also customizations to the thread handling in order to better optimize for the asynchronous nature of Vireo. 
 
-Vireo stores business critical information and as such we recommend that you always deploy Vireo using SSL. Follow these instructions for [configuring SSL certificates](http://www.playframework.org/documentation/1.2.5/production#anamehttpsHTTPSconfigurationa) on your deployment.
+Vireo stores business critical information and as such it is recommend that you always deploy Vireo using SSL. Follow these instructions for [configuring SSL certificates](http://www.playframework.org/documentation/1.2.5/production#anamehttpsHTTPSconfigurationa) on your deployment.
 
 You can use the `play` command to start and stop the server:
     // Start vireo
@@ -84,7 +89,7 @@ You can use the `play` command to start and stop the server:
     play out [path/to/vireo]
 
 ### Using Tomcat ###
-Some institutions prefer to deploy Vireo using Tomcat for legacy reasons such as all there other apps are deploying in a similar manor. You may run into difficulties for long running tasks such as downloading exports. The developers discourage this deployment option, however it is available if you really, really, like using Tomcat.
+Some institutions prefer to deploy Vireo using Tomcat for legacy reasons. You may run into difficulties with long running HTTP requests such as downloading exports. The developers discourage this deployment option, however it is available if you really, really *like* using Tomcat.
 
     // Build a vireo war file
     play war vireo -o vireo.war
@@ -114,7 +119,7 @@ Shibboleth is a popular authentication system used in higher education in partic
 
 2. **Apache Proxy**
 
-  In addition to the normally proxy settings you will also need to turn shibboleth on & configure it in apache. Vireo uses "lazy" authentication meaning that anonymous users will be able to access the application. When a user either attempts to login or access a restricted resource the application will enforce access and redirect the user to initiate shibboleth authentication. For example you should include the following in your Apache configuration:
+  In addition to the normally proxy settings you will also need to turn shibboleth on & configure it in apache. Vireo uses "lazy" authentication meaning that anonymous users will be able to access the application. When a user either attempts to login or access a restricted resource the application will enforce access and redirect the user to initiate shibboleth authentication. Here is an example shibboleth configuration for Vireo with the proxy settings included:
 
       // Configure shibboleth for "lazy" authentication
       AuthType shibboleth
@@ -131,7 +136,7 @@ Shibboleth is a popular authentication system used in higher education in partic
 
 3. **Vireo Configuration**
 
-   There are several parameters in Vireo's application.conf that you need to review. First you need to decide if Shibboleth will be your only authentication mechanism or will you allow others options (such as local password based accounts). Based upon the answer to that either turn on or off the appropriate authentication modules, `auto.*.enabled = true | false`. In addition to an authentication module being enabled or disable it may also be visible or invisible. Visible options are shown to the user, where as invisible options are not presented to the user but if someone where to go directly to the appropriate url they could still access that authentication option. This may be useful in some scenarios, for now we will assume that Shibboleth is to be both enabled and visible.
+   There are several parameters in Vireo's application.conf that you need to review. First you need to decide if Shibboleth will be your only authentication mechanism or will you allow others options (such as local password based accounts). Based upon the answer to that question either turn on or off the appropriate authentication modules, `auto.*.enabled = true | false`. In addition to an authentication module being enabled or disable it may also be visible or invisible. Visible options are shown to the user, where as invisible options are not presented to the user but if someone where to go directly to the appropriate URL they could still access that authentication option. This may be useful in some scenarios, for now we will assume that Shibboleth is to be both enabled and visible.
 
   Configure shibboleth:
 
@@ -158,7 +163,7 @@ Shibboleth is a popular authentication system used in higher education in partic
       // Use NetId or Email to uniquely identify a user
       auth.shib.primaryIdentifier = netid
 
-  Finally, you need to provide as many of the optional attributes that vireo may use. Here is the full set:
+  Finally, you should provide as many of the optional attributes that provided by the Identity Provider. Here is the full set of optional attributes that Vireo is capable of using:
 
       auth.shib.attribute.institutionalIdentifier = SHIB_uin
       auth.shib.attribute.middleName = SHIB_initials
