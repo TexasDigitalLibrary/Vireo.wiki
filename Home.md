@@ -10,7 +10,7 @@ Vireo provides students the ability to submit their digital theses and dissertat
 ### Getting Help ###
 
 - [Vireo Users Group blog](http://blogs.tdl.org/vireo/)
-- [Vireo Development Mailing list](http://groups.google.com/group/vireo/)
+- [Vireo Developer mailing list](http://groups.google.com/group/vireo/)
 - [Play framework 1.2.5](http://www.playframework.org/documentation/1.2.5/home) documentation
 
 ### Contribute ###
