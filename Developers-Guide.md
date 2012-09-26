@@ -21,7 +21,7 @@ Welcome developers! This is a quick and simple guide to aid new developers who a
 
 ### Community Practices ###
 
-1. **Everything must be tested**
+- **Everything must be tested**
 
   We have worked really hard to make Vireo as much as possible be 100% covered by test cases. We've done the bulk of the hard work so don't leave that out whatever cool new feature you are developing on Vireo. If a pull request does con have accompanying tests then it will not be considered. 
 
@@ -29,20 +29,22 @@ Welcome developers! This is a quick and simple guide to aid new developers who a
   - Functional tests for all controllers
   - Qunit tests for all Javascript
 
-2. **All tests must pass**
+  
+
+- **All tests must pass**
 
   As a follow on to the everything must be tested, all of those tests must also pass. We strive to have the current master branch always ready to be released.
 
-    // Start play with tests enabled
-    play test
+      // Start play with tests enabled
+      play test
     
-    // For unit & functional tests
-    http://localhost:9000/@tests
+      // For unit & functional tests
+      http://localhost:9000/@tests
    
-    // For quint javascript tests
-    http://localhost:9000/@qunit
+      // For quint javascript tests
+      http://localhost:9000/@qunit
 
-3. **Everything needs to be documented at the code level**
+- **Everything needs to be documented at the code level**
 
   You must include code level documentation with all pull requests. 
 
