@@ -14,4 +14,5 @@ Vireo provides students the ability to submit their digital theses and dissertat
 
 ### Contribute ###
 
+- [[Developers Guide]]
 - [[Working with Git]]
