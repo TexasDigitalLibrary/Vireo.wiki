@@ -1,4 +1,4 @@
-This is the installation guide for [Vireo an Electronic Thesis and Dissertation Submittal System](https://github.com/TexasDigitalLibrary/Vireo) using a [Java](http://www.oracle.com/technetwork/java/index.html) / [Spring Framework](http://www.springsource.org/spring-framework) / [Play Framework](http://www.playframework.org/) technology stack. This guide covers installing vireo 1.8 in a production level environment and offers several deployment options.
+This is the installation guide for [Vireo an Electronic Thesis and Dissertation Submittal System](https://github.com/TexasDigitalLibrary/Vireo) using a [Java](http://www.oracle.com/technetwork/java/index.html) / [Spring Framework](http://www.springsource.org/spring-framework) / [Play Framework](http://www.playframework.org/) technology stack. This guide covers installing Vireo 1.8 in a production level environment and offers several deployment options.
 
 ## Prerequisites ##
  1. **[Java](http://www.oracle.com/us/technologies/java/)** 1.5 or higher
@@ -24,7 +24,7 @@ This is the installation guide for [Vireo an Electronic Thesis and Dissertation 
 
 ### 1) Download ###
 
-Download from Vireo 1.8 from our [github download page](https://github.com/TexasDigitalLibrary/Vireo/downloads). Next uncompress the project where you normally deploy web projects from. It is a best practice to create a separate webserver only user for Vireo to run as. If you are following that practice then you should also change the permissions of the uncompressed vireo over to that user.
+Download from Vireo 1.8 from our [github download page](https://github.com/TexasDigitalLibrary/Vireo/downloads). Next uncompress the project where you normally deploy web projects from. It is a best practice to create a separate webserver only user for Vireo to run as. If you are following that practice then you should also change the permissions of the uncompressed Vireo over to that user.
 
     wget (https://github.com/TexasDigitalLibrary/Vireo/downloads/vireo-1.8.zip) vireo-1.8.zip
     unzip vireo-1.8.zip
@@ -33,10 +33,10 @@ Download from Vireo 1.8 from our [github download page](https://github.com/Texas
 
 You need to create a database user and establish the schema for Vireo. If you are using PostgreSQL you can follow the directions below. Otherwise consult you documentation with your database for information on how to create users and a database. Schemas for additional databases are available in `[vireo]/conf/sql/[database]/schema.sql`.
 
-    // Create the database user vireo. This will ask you to set a password for the user.
+    // Create the database user Vireo. This will ask you to set a password for the user.
     createuser -DSRP vireo
     
-    // Create the vireo database owned by the user vireo
+    // Create the Vireo database owned by the user Vireo
     createdb -U vireo -E UNICODE -h localhost vireo
     
     // Create the schema & indexes
@@ -54,7 +54,7 @@ Next you need to configure the application. There are [many configuration settin
 
 ### 4) Upgrade ###
 
-If you are upgrading from a previous version of Vireo then you need to take [special steps to migrate your data](https://github.com/TexasDigitalLibrary/vireo-data-migration). If not, then you can safely skip this step. Version of vireo prior to 1.8 were based on a different technology stack using DSpace as a core component. With Vireo 1.8 the application has been completely re-written using a different completely different database and filesystem layout. This makes migrating data difficult. Fortunately there are a set of scripts that you can use to extract data out of your old vireo and import it into your new 1.8 version of Vireo. Good luck!
+If you are upgrading from a previous version of Vireo then you need to take [special steps to migrate your data](https://github.com/TexasDigitalLibrary/vireo-data-migration). If not, then you can safely skip this step. Version of Vireo prior to 1.8 were based on a different technology stack using DSpace as a core component. With Vireo 1.8 the application has been completely re-written using a different completely different database and filesystem layout. This makes migrating data difficult. Fortunately there are a set of scripts that you can use to extract data out of your old Vireo and import it into your new 1.8 version of Vireo. Good luck!
 
 ### 5) Framework ###
 
@@ -76,10 +76,10 @@ Vireo, built onto of the Play Framework, has a stand alone webserver embedded. T
 Vireo stores business critical information and as such it is recommend that you always deploy Vireo using SSL. Follow these instructions for [configuring SSL certificates](http://www.playframework.org/documentation/1.2.5/production#anamehttpsHTTPSconfigurationa) on your deployment.
 
 You can use the `play` command to start and stop the server:
-    // Start vireo
+    // Start Vireo
     play start [path/to/vireo]
     
-    // Stop vireo
+    // Stop Vireo
     play stop [path/to/vireo]
 
     // Get the PID of the currently running server
@@ -91,7 +91,7 @@ You can use the `play` command to start and stop the server:
 ### Using Tomcat ###
 Some institutions prefer to deploy Vireo using Tomcat for legacy reasons. You may run into difficulties with long running HTTP requests such as downloading exports. The developers discourage this deployment option, however it is available if you really, really *like* using Tomcat.
 
-    // Build a vireo war file
+    // Build a Vireo war file
     play war vireo -o vireo.war
 
 Deploy the war file into Tomcat's webapp directory. Tomcat must be configured to explode war file deployments. In your server.xml, make sure the appropriate host configuration has `unpackWARs` set to true. This is the default setting.
@@ -115,11 +115,11 @@ Shibboleth is a popular authentication system used in higher education in partic
 
 1. **Install Shibboleth**
 
-  Follow the [standard installation instructions](https://wiki.shibboleth.net/confluence/display/SHIB2/Installation) from the Shibboleth community to install and configure a Service Provider (SP) on your apache instance. 
+  Follow the [standard installation instructions](https://wiki.shibboleth.net/confluence/display/SHIB2/Installation) from the Shibboleth community to install and configure a Service Provider (SP) on your Apache instance. 
 
 2. **Apache Proxy**
 
-  In addition to the normally proxy settings you will also need to turn shibboleth on & configure it in apache. Vireo uses "lazy" authentication meaning that anonymous users will be able to access the application. When a user either attempts to login or access a restricted resource the application will enforce access and redirect the user to initiate shibboleth authentication. Here is an example shibboleth configuration for Vireo with the proxy settings included:
+  In addition to the normally proxy settings you will also need to turn shibboleth on & configure it in Apache. Vireo uses "lazy" authentication meaning that anonymous users will be able to access the application. When a user either attempts to login or access a restricted resource the application will enforce access and redirect the user to initiate shibboleth authentication. Here is an example shibboleth configuration for Vireo with the proxy settings included:
 
       // Configure shibboleth for "lazy" authentication
       AuthType shibboleth
