@@ -88,6 +88,10 @@ Vireo has a pluggable authentication module with (at the time of the current wri
 
 Each module can be either enabled or disabled, the in addition it can be visible or invisible. A disabled module can not be used for authentication, period. However if a module is enabled it may be invisible. Meaning that it can be used for authentication but will not be presented as an option for users. The only way it can be access is by directly accessing the authentication URL directly: `/login/[module-name]`. This can be convent when you want students to authenticate via Shibboleth but allow a system administrator to be able to directly access the system with a local account. You may have multiple enabled and visible authentication module. When this case occurs each user will be asked to select which method they want to authenticate with.
 
+- `auth.forceSSL = false`
+
+  If this option is enabled then all authenticated sessions will be forced to SSL regardless of the authentication method used. If a user attempts to access the site over an insecure connection they will be redirected back to the same URL using SSL. If you are off loading SSL to a proxy then you need to make sure that the proxy is suppling a `X-Forward-Proto` header, and that the proxy's IP address is set in Vireo's application.conf - `XForwardSupport = 127.0.0.1`
+
 - `auth.pass.enabled`
 - `auth.pass.visible`
 
@@ -125,7 +129,7 @@ Each module can be either enabled or disabled, the in addition it can be visible
 
   The primary account attributes. Shibboleth will pass a user's attributes to Vireo as HTTP based headers the mapping above configures how these attributes are mapped into Vireo's data model. At a minimum you must map email, firstName, and lastName, and netid (if you are using it as the primary identifier)
 
-- auth.shib.attribute.*
+- `auth.shib.attribute.*`
 
   The additional shibboleth attributes. They are instutitionalIdentifier, middleName, displayName, birthYear, affiliations, currentPhoneNumber, currentPostalAddress, currentEmailAddress, permanentPhoneNumber, permanentPostalAddress, permanentEmailAddress, currentDegree, currentDepartment, currentCollege, currentMajor, currentGraduationYear, currentGraduationMonth.
 
