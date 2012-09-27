@@ -1,4 +1,3 @@
-
 The main application configuration for Vireo is located in `conf/application.conf`. The file consists of simple name/value pairs used to direct how the application operates. Often times it is helpful to have several deployment scenarios defined in a configuration file at the sometime. To support this Play has the concept of frameworks. Each framework is an ID used to identifier a configuration set. All the parameters defined below can be scoped to a particular framework. For example:
 
     paramater1 = default value
@@ -109,10 +108,11 @@ Each module can be either enabled or disabled, the in addition it can be visible
 
   The user visible name and description of this authentication option. Many campuses have branded their campus single sign on portal configure these parameters to be something that your users will recognize.
 
+- `auth.shib.login.forceSSL = false`
 - `auth.shib.login.url = /Shibboleth.sso/Login?target=%1s`
 - `auth.shib.logout.url = /Shibbolesh.sso/Logout?return=%1s`
 
-  Configure the Shibboleth login and logout initiators. These are the url where the user will be redirected to in order to either initiate an authenticated session or close a session. The variable %1s will be replaced with a url where the user should be returned to after completing the operation. Consult you shibboleth configuration however these settings should be sufficient for most people.
+  Configure the Shibboleth login and logout initiators. These are the url where the user will be redirected to in order to either initiate an authenticated session or close a session. The variable %1s will be replaced with a url where the user should be returned to after completing the operation. Consult you shibboleth configuration however these settings should be sufficient for most people. If the forceSSL parameter is true then when the authentication request is initiated the user will be redirected to use HTTPS. This only forces the login attempt to be over SSL, however the user could switch back to non-ssl for their session after authenticating if they change the URL in the browser. If the forceSSL parameter is false the user will continue to use which ever protocol they are currently using; HTTP or HTTPS.
 
 - `auth.shib.primaryIdentifier = netid`
 
