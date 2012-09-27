@@ -110,6 +110,22 @@ Some institutions proxy all there application behind a single Apache instance ei
     ProxyPass / http://localhost:9000/
     ProxyPassReverse / http://localhost:9000/
 
+
+If you are using your Apache proxy, or any other proxy, for off loading SSL and want to use the `auth.forceSSL` feature then you need to take a few extra steps. Because SSL will be handled by the proxy Play has no way of identifying whether the connection is secure. To solve this problem you need to pass an `X-Forward-Proto` header that specifies the protocol used.
+
+    <VirtualHost *:433>
+        RequestHeader set X-Forward-Proto "https"
+        
+        … Plus the normal Proxy settings shown above ... 
+
+    </VirtualHost>
+
+
+You will also need to edit Vireo's application.conf so that it knows to trust the X-Forward-Proto header from your proxy. Otherwise anyone could pass that header to Vireo and and fake a proxied SSL connection. 
+
+    // The IP address of the Proxy (to validate X-Forward-* headers)
+    XForwardSupport = 127.0.0.1
+
 ### Shibboleth Authentication ###
 Shibboleth is a popular authentication system used in higher education in particular. It allows for users to authenticate them selfs with one of several institutions and then securely pass attributes about the user back to the application. For this use case it is ideal for Vireo. Using Shibboleth with Vireo requires that you have proxy through Apache with Shibboleth installed and configured.
 
@@ -128,11 +144,15 @@ Shibboleth is a popular authentication system used in higher education in partic
       ShibUseHeaders on
       Require shibboleth
 
-      // Normal Proxy settings
+      // Normal Proxy settings (see Apache Proxy above)
       ProxyPreserveHost On
       ServerName etd.myschool.edu
       ProxyPass / http://localhost:9000/
       ProxyPassReverse / http://localhost:9000/
+      
+      // If using auth.forceSSL (see Apache Proxy above)
+      RequestHeader set X-Forward-Proto "https"
+
 
 3. **Vireo Configuration**
 
@@ -149,6 +169,7 @@ Shibboleth is a popular authentication system used in higher education in partic
       auth.shib.description = a description of why a user should pick this method…. It may contain HTML.
 
       // Configure the shibboleth initiator, for most the default settings are fine.
+      auth.shib.login.forceSSL = true
       auth.shib.login.url = /Shibboleth.sso/Login?target=%1s
       auth.shib.logout.url = /Shibboleth.sso/Logout?return=%1s
 
