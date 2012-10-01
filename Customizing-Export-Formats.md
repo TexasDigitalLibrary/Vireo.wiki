@@ -1,4 +1,3 @@
-
 With Vireo 1.8 a new export system was introduced that expands the number of formats. The developers hope that the new export/deposit format system is easy for each institution to tweak or customize to their local needs and easy enough to create completely new formats.
 
 First a few basics, All formats are located in `[vireo]/conf/formats` directory. Each format is a [Play! Framework-based Groovy template](http://www.playframework.org/documentation/1.2.5/templates) which is dynamically compiled for each export. These are the same template engine that is used within Vireo for generating the HTML views. There are two reasons why this approach was chosen 1) It allows for code to be executed meaning that any transformation is possible, 2) for simple XML-based formats it is easy for non-programmers to follow, 3) because it is dynamic it is simple to debug. Each format must be configured in the [Spring-based configuration](http://static.springsource.org/spring/docs/3.0.x/spring-framework-reference/html/) file: `[vireo]/conf/application-context.xml`. This configuration is a bit complicated but when adding a new format we can ignore most of it. For each format available in Vireo there is a corresponding `<bean>` definition defining it.
@@ -45,3 +44,5 @@ All export formats are defined in `[vireo]/conf/application-context.xml`. Near t
 
 
 ## Export Format Templates ##
+
+// TODO: Write this.
