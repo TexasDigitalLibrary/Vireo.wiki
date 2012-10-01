@@ -34,7 +34,7 @@ Download from Vireo 1.8 from our [github download page](https://github.com/Texas
 You need to create a database user and establish the schema for Vireo. If you are using PostgreSQL you can follow the directions below. Otherwise consult you documentation with your database for information on how to create users and a database. Schemas for additional databases are available in `[vireo]/conf/sql/[database]/schema.sql`.
 
     // Create the database user Vireo. This will ask you to set a password for the user.
-    createuser -DSRP vireo
+    createuser -dSRP vireo
     
     // Create the Vireo database owned by the user Vireo
     createdb -U vireo -E UNICODE -h localhost vireo
