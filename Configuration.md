@@ -32,7 +32,7 @@ To specify a framework when running Vireo add `--%frameworkID` to the end of any
 - `db.user`
 - `db.pass`
   
-  Configure the database data source. Vireo works with either postgresql, mysql, or the built-in H2 database. The db parameter needs to be the JDBC url identify the database host and database name along with an connection parameters. For example to connect to a postgresql database the url would look like: "postgresql://host/database_name". Then use the db.user and db.pass to provide credentials for authenticating with the database. It is *not* recommended that you embed the senate & password in the url because it is displayed as clear text in Vireo's system control panel. 
+  Configure the database data source. Vireo works with either postgresql, mysql, or the built-in H2 database. The "db" parameter needs to be the JDBC url identifying the database host and database name. For example to connect to a postgresql database the url would look like: "postgresql://host/database_name". Then use the db.user and db.pass to provide credentials for authenticating with the database. It is *not* recommended that you embed the username & password in the url because it is displayed as clear text in Vireo's system control panel. 
 
 - `db.pool.timeout = 1000`
 - `db.pool.maxSize = 30`
@@ -64,7 +64,7 @@ To specify a framework when running Vireo add `--%frameworkID` to the end of any
 
   This is where the Lucene search indexes are stored. Do not mount this directory over NFS because it may result in locking issues. It would be best if this directory were mounted on a local disk. The data stored in this directory may be rebuilt at any time from the database. To rebuild the search index, use the controls under the System Control Panel. 
 
-- `deposts.path = data/deposts`
+- `deposits.path = data/deposits`
 
   If the file based depositor is used then all deposits will be restricted to this directory. You can turn this feature off in the spring-based application-context.xml configuration.
 
