@@ -1,4 +1,4 @@
-This is the installation guide for [Vireo an Electronic Thesis and Dissertation Submittal System](https://github.com/TexasDigitalLibrary/Vireo) using a [Java](http://www.oracle.com/technetwork/java/index.html) / [Spring Framework](http://www.springsource.org/spring-framework) / [Play Framework](http://www.playframework.org/) technology stack. This guide covers installing Vireo 1.8 in a production level environment and offers several deployment options.
+This is the installation guide for the [Vireo an Electronic Thesis and Dissertation Submittal System](https://github.com/TexasDigitalLibrary/Vireo) using a [Java](http://www.oracle.com/technetwork/java/index.html) / [Spring Framework](http://www.springsource.org/spring-framework) / [Play Framework](http://www.playframework.org/) technology stack. This guide covers installing Vireo 1.8 in a production level environment and offers several deployment options.
 
 ## Prerequisites ##
  1. **[Java](http://www.oracle.com/us/technologies/java/)** 1.5 or higher
@@ -7,24 +7,24 @@ This is the installation guide for [Vireo an Electronic Thesis and Dissertation 
 
  2. **[PostgreSQL](http://www.postgresql.org/)** 8.4, 9.1 or higher
 
-  While other relational database are supported, these instructions only cover using PostgreSQL. [Download and install](http://www.postgresql.org/) the latest version of PostgreSQL. 
+  While other relational databases are supported, these instructions only cover using PostgreSQL. [Download and install](http://www.postgresql.org/) the latest version of PostgreSQL. 
 
-  Alternatively you may use other relation databases. Vireo has also been tested on [Mysql](http://www.mysql.com) 5.5, and theoretically should work on any database that is [supported by Hibernate](https://community.jboss.org/wiki/SupportedDatabases2). However the developers are not aware of anyone who uses a non-postgresql database or intends to use one in the future.
+  Alternatively you may use other relational databases. Vireo has also been tested on [Mysql](http://www.mysql.com) 5.5, and theoretically should work on any database that is [supported by Hibernate](https://community.jboss.org/wiki/SupportedDatabases2). However the developers are not aware of anyone who uses a non-postgresql database or intends to use one in the future.
 
  3. **[Python](http://www.python.org/)** 2.4 or higher
   
-  Most operating systems have python pre-installed. If not please [download and install](http://www.python.org/download/) Python 2.4 or higher. 
+  Most operating systems have python pre-installed. If not, please [download and install](http://www.python.org/download/) Python 2.4 or higher. 
 
  4. **[Play! framework](http://www.playframework.org/)** 1.2.5 *(but not 2.x)*
   
-  Vireo uses the Play! framework which provides development framework and embedded webserver. [Download and install](http://www.playframework.org/download) Play 1.2.5. Uncompress the zip file and place in your path. Vireo does not yet support version 2.x of the Play Framework but we hope to migrate to this version in the future.
+  Vireo uses the Play! framework, which provides development framework and embedded webserver. [Download and install](http://www.playframework.org/download) Play 1.2.5. Uncompress the zip file and place in your path. Vireo does not yet support version 2.x of the Play Framework but we hope to migrate to this version in the future.
 
 
 ## Installation ##
 
 ### 1) Download ###
 
-Download from Vireo 1.8 from our [github download page](https://github.com/TexasDigitalLibrary/Vireo/downloads). Next uncompress the project where you normally deploy web projects from. It is a best practice to create a separate webserver only user for Vireo to run as. If you are following that practice then you should also change the permissions of the uncompressed Vireo over to that user.
+Download Vireo 1.8 from our [github download page](https://github.com/TexasDigitalLibrary/Vireo/downloads). Next, uncompress the project where you normally deploy web projects from. It is a best practice to create a separate webserver only user for Vireo to run as. If you are following that practice then you should also change the permissions of the uncompressed Vireo over to that user.
 
     wget (https://github.com/TexasDigitalLibrary/Vireo/downloads/vireo-1.8.zip) vireo-1.8.zip
     unzip vireo-1.8.zip
