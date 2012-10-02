@@ -114,11 +114,11 @@ When export templates are executed, there are several objects that are programma
 
  - **`mimeType`**
 
-  This is the mimeType (i.e. `text/xml`) of the export format. If the export format contains multiple files then the mimeType will be null because the resulting directory of files will be archived together into a single zip file. The resulting mimeType of the package in this case will always be `application/zip`. You can not change the mimeType of the package being generated within the template, for that you will need to modify the spring-based configuration. (see above)
+  This is the mimeType (i.e. `text/xml`) of the export format. If the export format contains multiple files then the mimeType will be null because the resulting directory of files will be archived together into a single zip file. The resulting mimeType of the package in this case will always be `application/zip`. You can not change the mimeType of the package being generated within the template; for that you will need to modify the Spring-based configuration. (see above)
 
  - **`attachmentTypes`**
 
-  This is a Java list of [AttachmentType](https://github.com/TexasDigitalLibrary/Vireo/blob/master/app/org/tdl/vireo/model/AttachmentType.java) objects that will be included in the export format. All attachments associated with the submission which are of a type contained within the list will also be included in the export package. You can not change the type of attachments included from within the template, for that you will need to modify the spring-based configuration. (see above)
+  This is a Java list of [AttachmentType](https://github.com/TexasDigitalLibrary/Vireo/blob/master/app/org/tdl/vireo/model/AttachmentType.java) objects that will be included in the export format. All attachments associated with the submission that are of a type contained within the list will also be included in the export package. You cannot change the type of attachments included from within the template; for that you will need to modify the Spring-based configuration. (see above)
 
  - **`personRepo`** 
 
@@ -126,11 +126,11 @@ When export templates are executed, there are several objects that are programma
 
  - **`subRepo`**
 
-  This is a reference to the [SubmissionRepository](https://github.com/TexasDigitalLibrary/Vireo/blob/master/app/org/tdl/vireo/model/SubmissionRepository.java) object within Vireo. From this repository object you can lookup additional submissions other than the current one being exported. It is very rare that you will need to use this object.
+  This is a reference to the [SubmissionRepository](https://github.com/TexasDigitalLibrary/Vireo/blob/master/app/org/tdl/vireo/model/SubmissionRepository.java) object within Vireo. From this repository object you can look up additional submissions other than the current one being exported. It is very rare that you will need to use this object.
 
  - **`settingRepo`**
 
-   This is a reference to the [SettingsRepository](https://github.com/TexasDigitalLibrary/Vireo/blob/master/app/org/tdl/vireo/model/SettingsRepository.java) object within Vireo. From this repository object you can look up dynamic configuration parameters such as the current grantor, whether submissions are open or closed, email templates, configuration lists of colleges, departments, etc… 
+   This is a reference to the [SettingsRepository](https://github.com/TexasDigitalLibrary/Vireo/blob/master/app/org/tdl/vireo/model/SettingsRepository.java) object within Vireo. From this repository object you can look up dynamic configuration parameters such as the current grantor, whether submissions are open or closed, email templates, configuration lists of colleges, departments, etc.
 
 
  
