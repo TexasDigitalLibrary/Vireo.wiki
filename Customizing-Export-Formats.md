@@ -1,6 +1,51 @@
 With Vireo 1.8 a new export system was introduced that expands the number of formats. The developers hope that the new export/deposit format system is easy for each institution to tweak or customize to their local needs and easy enough to create completely new formats.
 
-First a few basics, All formats are located in `[vireo]/conf/formats` directory. Each format is a [Play! Framework-based Groovy template](http://www.playframework.org/documentation/1.2.5/templates) which is dynamically compiled for each export. These are the same template engine that is used within Vireo for generating the HTML views. There are two reasons why this approach was chosen 1) It allows for code to be executed meaning that any transformation is possible, 2) for simple XML-based formats it is easy for non-programmers to follow, 3) because it is dynamic it is simple to debug. Each format must be configured in the [Spring-based configuration](http://static.springsource.org/spring/docs/3.0.x/spring-framework-reference/html/) file: `[vireo]/conf/application-context.xml`. This configuration is a bit complicated but when adding a new format we can ignore most of it. For each format available in Vireo there is a corresponding `<bean>` definition defining it.
+There are 8 pre-defined export formats that are packaged with the default install of Vireo:
+
+- **Vireo Export**
+
+  This is an internally defined export that is designed to be the highest fidelity of all the export formats. It exports every piece of information about the submission using Vireo's internal data model. 
+
+- **DSpace METS**
+
+  This is the [DSpace METS SIP format](https://wiki.duraspace.org/display/DSPACE/DSpaceMETSSIPProfile) which is the best format to use when depositing a submission into a DSpace-based repository via the SWORD protocol.
+
+- **DSpace Simple Archive**
+
+  This is the [DSpace Simple Archive format](https://wiki.duraspace.org/display/DSDOC18/Importing+and+Exporting+Items+via+Simple+Archive+Format) which is the best format to use when importing items into a DSpace-based repository manually using the import command.
+
+- **Generic Qualified Dublin Core**
+
+  This is a very generic [Dublin Core format](http://dublincore.org/specifications/). This format is unlikely to be useful in practice but does demonstrate that Vireo is repository agnostic.
+
+- **File Export**
+
+  This is a very simple export format that contains no metadata. It will include a directory for each submission which contains the primary document along with any supplemental documents that are associated with the submission.
+
+- **MARC21**
+
+  This a [MARC 21 export format](http://www.loc.gov/marc/specifications/spechome.html) intended to export records to a library OPAC. The fields exported by this format follow a different profile than the XML version. This follows the profile as desired by Texas A&M University instead of the the sudo ETD-MS standard from the XML version. You may need to modify this format for your local institution. 
+
+  - grantorLocation: This is used in field 260a to identify where the ETD was published. The default value for this field is "College Station, Tex"
+  - leader: You may customize the MARC leader field. The default leader is "`RLXXXnam a22BADXXKa 4500`", where RLXXX and BADXX are replaced with the record length and base address.
+
+  &nbsp;
+
+- **MARC21 XML**
+
+  This is a [MARC 21 export](http://www.loc.gov/standards/Example:xml/) following a sudo [ETD-MS](http://www.ndltd.org/standards/metadata/etd-ms-v1.1.html) standard with an XML encoding.
+
+- **MODS**
+
+  This is a [MODS export format](http://www.loc.gov/standards/mods/) following the [profile](http://www.tdl.org/Fwp-content/uploads/2009/04/tdl-descriptive-metadata-guidelines-for-etd-v1.pdf) created by the Texas Digital Library metadata working group.
+
+- **ProQuest UMI**
+
+  This is the [ProQuest UMI export format](http://www.proquest.com/assets/downloads/products/ftp_submissions.pdf). There are a myriad of options that you can use to customize the export generated metadata. This ranges from embargo settings, publication identifiers, and whether to release contact information for the student.
+
+  There is a known deficiency with this export format. ProQuest would like a field they call "DISS_category" which contains a subject hierarchy using a controlled vocabulary from UMI. Vireo does not currently collect this field. Also it is unclear what licensing restrictions ProQuest places on using this controlled vocabulary and whether we can include the list with in Vireo. 
+
+All formats are located in `[vireo]/conf/formats` directory. Each format is a [Play! Framework-based Groovy template](http://www.playframework.org/documentation/1.2.5/templates) which is dynamically compiled for each export. These are the same template engine that is used within Vireo for generating the HTML views. There are two reasons why this approach was chosen 1) It allows for code to be executed meaning that any transformation is possible, 2) for simple XML-based formats it is easy for non-programmers to follow, 3) because it is dynamic it is simple to debug. Each format must be configured in the [Spring-based configuration](http://static.springsource.org/spring/docs/3.0.x/spring-framework-reference/html/) file: `[vireo]/conf/application-context.xml`. This configuration is a bit complicated but when adding a new format we can ignore most of it. For each format available in Vireo there is a corresponding `<bean>` definition defining it.
 
 ## Configuring an Export Format ##
 
