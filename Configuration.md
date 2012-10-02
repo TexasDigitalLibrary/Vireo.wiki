@@ -112,7 +112,7 @@ You may also have multiple enabled and visible authentication modules. When this
 - `auth.shib.name`
 - `auth.shib.description`
 
-  The user visible name and description of this authentication option. Many campuses have branded their campus single sign on portal configure these parameters to be something that your users will recognize.
+  The user visible name and description of this authentication option. Many campuses have branded their campus single sign on portal; configure these parameters to be something that your users will recognize.
 
 - `auth.shib.login.forceSSL = false`
 - `auth.shib.login.url = /Shibboleth.sso/Login?target=%1s`
