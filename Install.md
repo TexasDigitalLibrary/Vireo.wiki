@@ -24,7 +24,7 @@ This is the installation guide for the [Vireo an Electronic Thesis and Dissertat
 
 ### 1) Download ###
 
-Download Vireo 1.8 from our [github download page](https://github.com/TexasDigitalLibrary/Vireo/downloads). Next, uncompress the project where you normally deploy web projects from. It is a best practice to create a separate webserver only user for Vireo to run as. If you are following that practice then you should also change the permissions of the uncompressed Vireo over to that user.
+Download Vireo 1.8 from our [github download page](https://github.com/TexasDigitalLibrary/Vireo/downloads). Next, uncompress the project where you normally deploy web projects from.
 
     wget (https://github.com/TexasDigitalLibrary/Vireo/downloads/vireo-1.8.zip) vireo-1.8.zip
     unzip vireo-1.8.zip
