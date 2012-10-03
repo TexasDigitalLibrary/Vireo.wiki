@@ -24,7 +24,7 @@ There are 8 pre-defined export formats that are packaged with the default instal
 
 - **MARC21**
 
-  This a [MARC 21 export format](http://www.loc.gov/marc/specifications/spechome.html) intended to export records to a library OPAC. The fields exported by this format follow a different profile than the XML version. This follows the profile as desired by Texas A&M University instead of the the sudo ETD-MS standard from the XML version. You may need to modify this format for your local institution. 
+  This a [MARC 21 export format](http://www.loc.gov/marc/specifications/spechome.html) intended to export records to a library OPAC. The fields exported by this format follow a different profile than the XML version. This follows the profile as desired by Texas A&M University instead of the the pseudo ETD-MS standard from the XML version. You may need to modify this format for your local institution. 
 
   - grantorLocation: This is used in field 260a to identify where the ETD was published. The default value for this field is "College Station, Tex"
   - leader: You may customize the MARC leader field. The default leader is "`RLXXXnam a22BADXXKa 4500`", where RLXXX and BADXX are replaced with the record length and base address.
@@ -33,7 +33,7 @@ There are 8 pre-defined export formats that are packaged with the default instal
 
 - **MARC21 XML**
 
-  This is a [MARC 21 export](http://www.loc.gov/standards/Example:xml/) following a sudo [ETD-MS](http://www.ndltd.org/standards/metadata/etd-ms-v1.1.html) standard with an XML encoding.
+  This is a [MARC 21 export](http://www.loc.gov/standards/Example:xml/) following a pseudo [ETD-MS](http://www.ndltd.org/standards/metadata/etd-ms-v1.1.html) standard with an XML encoding.
 
 - **MODS**
 
