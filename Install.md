@@ -46,7 +46,7 @@ You need to create a database user and establish the schema for Vireo. If you ar
 
 ### 3) Configuration ###
 
-Next, you need to configure the application. There are many [configuration settings](Configuration) that are available to adjust for each install. At a minimum you need to adjust the following:
+Next, you need to configure the application. There are many [configuration settings](Configuration) that are available to adjust for each install. At a minimum you need to adjust the following in `conf/application.conf`:  
 
 - **Database connectivity**: `db`, `db.user`, `db.pass`
 - **Assetstore paths**: `attachments.path`, `index.path`, `deposits.path`
