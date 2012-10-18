@@ -54,7 +54,7 @@ Next, you need to configure the application. There are many [configuration setti
 
 ### 4) Upgrade ###
 
-If you are upgrading from a previous version of Vireo, then you need to take [special steps to migrate your data](https://github.com/TexasDigitalLibrary/vireo-data-migration). If not, then you can safely skip this step. Versions of Vireo prior to 1.8 were based on a different technology stack using DSpace as a core component. With Vireo 1.8 the application has been completely re-written using a completely different database and filesystem layout. This makes migrating data difficult. Fortunately, there is a set of scripts that you can use to extract data out of your old Vireo and import it into your new 1.8 version of Vireo. Good luck!
+If you are upgrading from a previous version of Vireo you may need to take extra steps to upgrade your data. Follow the [upgrade instructions](https://github.com/TexasDigitalLibrary/Vireo/wiki/Upgrade) for all the steps between the two version of Vireo that you are upgrading too.
 
 ### 5) Framework ###
 
