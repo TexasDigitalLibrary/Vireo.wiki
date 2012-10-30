@@ -26,4 +26,4 @@ Then run the script supplying the path to the attachments directory:
 
 ## Upgrade from 1.8.1 to 1.9
 
-_Nothing_
+There are several database schema changes between previous versions and 1.9. You will need to upgrade your schema. The recomended configuration is for production instances of Vireo to use `jpa.ddl = validate`. This will ensure that a rogue process can not modify the database schema. However, when upgrading you will need to modify the `ddl` (Data Definition Language) setting at least once, to: `jpa.ddl = update`. Then bring up the application at least once. When the application starts up the schema will be updated to reflect the changes. You may then immediately bring the application back down and restore the `validate` setting.
