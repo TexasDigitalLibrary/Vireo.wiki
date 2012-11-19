@@ -58,7 +58,7 @@ If your new field requires a new search facet, i.e. something that you can use t
 
 - **org.tdl.vireo.search.impl.LuceneSearcherImpl**
 
-  Add your new field to the SORT_SUB_FIELDS array and add your filter with the others.
+  Add your new field to the `SORT_SUB_FIELDS` array and add your filter with the others.
 
 - **org.tdl.vireo.model.jpa.NamedSearchFilterImplTests**
 
