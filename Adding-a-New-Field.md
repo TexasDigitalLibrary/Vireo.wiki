@@ -1,4 +1,3 @@
-
 This is a guide to help developers with all the technically things needed to add or modify a submission field in Vireo. Depending upon the particular-use case there are many places in the code base that may need to be modified for this task. The aim of this document is to give you an overview of all the places that you will need to look at or consider.
 
 ## 1. Data Model
@@ -56,6 +55,10 @@ If your new field requires a new search facet, i.e. something that you can use t
 - **org.tdl.vireo.model.jpa.NamedSearchFilterImpl**
 
   Simply add the new facet parameters to the implementation. This implementation is used whenever facets need to be saved to the database.
+
+- **org.tdl.vireo.search.impl.LuceneSearcherImpl**
+
+  Add your new field to the SORT_SUB_FIELDS array and add your filter with the others.
 
 - **org.tdl.vireo.model.jpa.NamedSearchFilterImplTests**
 
