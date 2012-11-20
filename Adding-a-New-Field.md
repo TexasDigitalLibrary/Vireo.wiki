@@ -118,6 +118,6 @@ If the new field will be collected during the student's original submission then
 
 ## 5. Test Data Loader
 
-The last thing to update is the test data loader. It makes the casual testers life much easier if there exists some predefined test data. The 'TestDataLoader` is exactly that it generates several test users, submissions, and settings to make it easier to jump right in and use the system when running under `play test`. Please update the test data loader to generate fake data for your new field to help everyone out.
+The last thing to update is the test data loader. It makes the casual testers life much easier if there exists some predefined test data. The `TestDataLoader` is exactly that it generates several test users, submissions, and settings to make it easier to jump right in and use the system when running under `play test`. Please update the test data loader to generate fake data for your new field to help everyone out.
 
 
