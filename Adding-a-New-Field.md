@@ -1,3 +1,4 @@
+
 This is a guide to help developers with all the technically things needed to add or modify a submission field in Vireo. Depending upon the particular-use case there are many places in the code base that may need to be modified for this task. The aim of this document is to give you an overview of all the places that you will need to look at or consider.
 
 ## 1. Data Model
@@ -58,7 +59,7 @@ If your new field requires a new search facet, i.e. something that you can use t
 
 - **org.tdl.vireo.search.impl.LuceneSearcherImpl**
 
-  Add your new field to the `SORT_SUB_FIELDS` array and add your filter with the others.
+  Add your new field to the `SORT_SUB_FIELDS` array and add your filter with the others near the bottom of the class.
 
 - **org.tdl.vireo.model.jpa.NamedSearchFilterImplTests**
 
@@ -80,12 +81,44 @@ If your new field requires a new search facet, i.e. something that you can use t
 
   Update the display name for the new facet search. This is used to display the heading of the search face, and will be displayed when customizing the shown search facet with a drag and drop interface.
 
+## 4. List Tab
 
+The list tab in the administrative interface allows Vireo reviewers and managers to view a record and detail and update values. You will need to update this view so that the new field is displayed somewhere. Next, you will need to allow a method for the manager to update the value probably using some sort of AJAX functionality to preserve the user friendliness of the system.
 
+## 5. Student Submission
 
+If the new field will be collected during the student's original submission then you will need to update the submission settings tab so that Vireo managers can configure how the field works. After the field configuration is ready then it can be added to the student submission form
 
+- **org.tdl.vireo.constant.FieldConfig**
 
+  This enum contains an entry for every field asked during the student's submission and defines the name of the configuration parameters concerning this field. Vireo Managers may make the field disabled, optional, or required; and in addition change the label or help text.  Add a new entry for the field you are adding, and also add it to the appropriate array at the bottom. There is a constant array defined for each of the submission steps listing the fields which appear on that step.
 
+- **conf/defaults.properties**
 
+  This file describes the default values for most setting parameters. When vireo is first installed these values are used.
+
+- **controllers.submit.[step]**
+
+  The controller for the particular step you are working with needs to be updated so that it can handle the new field. The main methods needs to be updated along with the `verify(submission)` method to check for errors.
+
+- **views/Submit/[step].html**
+
+  Add the field's display to the particular step where this field will be requested of the student. There are a few tags that are available if you've defined the FieldConfig above properly. You can use the `#{ifEnabled FIELD_NAME}` to check if the field is either optional or required. The `#{fieldClass FIELD_NAME /}` works similar to the standard errorClass and will add a CSS class to indicate if the field is required or not. `#{fieldLabel FIELD_NAME /}` and `#{fieldHelp FIELD_NAME /}` will evaluate to the field's label and help text. 
+
+- **views/viewSubmissions.include**
+
+  This include file displays an overview of a submission used in several places: the final step confirmation step of the submission form, faculty approval, and student review pages. Update the display so that the new field is displayed.
+
+- **controllers.submit.AbstractSubmissionTests**
+
+  This is a test-case toolbox. It provides a much of helpful methods to automate each step of the submission process verifying everything at each step. This allows for tests to be created that cross submission steps without being required to re-implement all the code to submit a test each time. Update the methods that deal with page on which your new field appears. For example if your field appeared on the Document Information step then you would need to modify the 'documentInfo()' toolbox so that it can handle and verify the new field.
+
+- **controllers.submit.BasicSubmissionTests**
+
+  These are the individual test case for the submission forms. If your field has an interesting property then you must add a new test to cover that property, however most field just need to be added to the `testFullSubmission()` to ensure that your new field works.
+
+## 5. Test Data Loader
+
+The last thing to update is the test data loader. It makes the casual testers life much easier if there exists some predefined test data. The 'TestDataLoader` is exactly that it generates several test users, submissions, and settings to make it easier to jump right in and use the system when running under `play test`. Please update the test data loader to generate fake data for your new field to help everyone out.
 
 
