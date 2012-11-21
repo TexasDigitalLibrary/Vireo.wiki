@@ -116,7 +116,11 @@ If the new field will be collected during the student's original submission then
 
   These are the individual test case for the submission forms. If your field has an interesting property then you must add a new test to cover that property, however most field just need to be added to the `testFullSubmission()` to ensure that your new field works.
 
-## 5. Test Data Loader
+## 5. Export Formats
+
+Often when we capture new information through new fields we want to be able to pass that information on to other systems through the export formats. Which formats should be updated depends highly on the information collected and usefulness to the individual external systems that use Vireo's data. However at a very minimum the field must be added to the `conf/vireo.xml` export. This _internal_ format is designed to record all the information we collect about a submission, there's no schema or data definition to follow. So just add the new field to be as consistent as you can.
+
+## 6. Test Data Loader
 
 The last thing to update is the test data loader. It makes the casual testers life much easier if there exists some predefined test data. The `TestDataLoader` is exactly that it generates several test users, submissions, and settings to make it easier to jump right in and use the system when running under `play test`. Please update the test data loader to generate fake data for your new field to help everyone out.
 
