@@ -132,5 +132,8 @@ When export templates are executed, there are several objects that are programma
 
    This is a reference to the [SettingsRepository](https://github.com/TexasDigitalLibrary/Vireo/blob/master/app/org/tdl/vireo/model/SettingsRepository.java) object within Vireo. From this repository object you can look up dynamic configuration parameters such as the current grantor, whether submissions are open or closed, email templates, configuration lists of colleges, departments, etc.
 
+ - **`proquestRepo`**
+
+   This is a reference to the [Proquest Vocabulary Repository](https://github.com/TexasDigitalLibrary/Vireo/blob/master/app/org/tdl/vireo/proquest/ProquestVocabularyRepository.java) object within vireo. It is likely that this repository is only usefull for the proquest export but is available for all export formats. Some fields such as subject are defined by a controlled vocabulary from Proquest. Using this repository you can identify all the possibly subject terms defined in the vocabulary.
 
  
