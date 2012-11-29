@@ -27,3 +27,37 @@ Then run the script supplying the path to the attachments directory:
 ## Upgrade from 1.8.1 to 1.9
 
 There are several database schema changes between previous versions and 1.9. You will need to upgrade your schema. The recomended configuration is for production instances of Vireo to use `jpa.ddl = validate`. This will ensure that a rogue process can not modify the database schema. However, when upgrading you will need to modify the `ddl` (Data Definition Language) setting at least once, to: `jpa.ddl = update`. Then bring up the application at least once. When the application starts up the schema will be updated to reflect the changes. You may then immediately bring the application back down and restore the `validate` setting.
+
+## Upgrade from 1.9.x to 2.0 -- _In Progress_ --
+
+The new dynamic committee member role system requires a migration step to preserve the roles of existing committee members. Run the following command *before* running the the newer Vireo:
+
+    -- Create the new dynamic committee member roles table
+    create table committee_member_roles (
+        JpaCommitteeMemberImpl_id int8 not null,
+        roles varchar(255),
+        roles_ORDER int4 not null,
+        primary key (JpaCommitteeMemberImpl_id, roles_ORDER)
+    );
+  
+    -- Add constraints
+    alter table committee_member_roles 
+        add constraint FK205EE65A9A0CF993 
+        foreign key (JpaCommitteeMemberImpl_id) 
+        references committee_member;
+
+    -- Migrate the Member role
+    insert into committee_member_roles
+        select id, 'Committee Member', 0 
+        from committee_member
+        where chair is false;
+
+    -- Migrate the Chair role
+    insert into committee_member_roles
+        select id, 'Committee Chair', 0 
+        from committee_member
+        where chair is true;
+
+    -- Drop the old column
+    alter table committee_member
+        drop column chair;
