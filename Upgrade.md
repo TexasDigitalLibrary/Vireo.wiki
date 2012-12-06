@@ -46,15 +46,9 @@ The new dynamic committee member role system requires a migration step to preser
         foreign key (JpaCommitteeMemberImpl_id) 
         references committee_member;
 
-    -- Migrate the Member role
-    insert into committee_member_roles
-        select id, 'Committee Member', 0 
-        from committee_member
-        where chair is false;
-
     -- Migrate the Chair role
     insert into committee_member_roles
-        select id, 'Committee Chair', 0 
+        select id, 'Chair', 0 
         from committee_member
         where chair is true;
 
