@@ -26,9 +26,9 @@ Then run the script supplying the path to the attachments directory:
 
 ## Upgrade from 1.8.1 to 1.9
 
-There are several database schema changes between previous versions and 1.9. You will need to upgrade your schema. The recomended configuration is for production instances of Vireo to use `jpa.ddl = validate`. This will ensure that a rogue process can not modify the database schema. However, when upgrading you will need to modify the `ddl` (Data Definition Language) setting at least once, to: `jpa.ddl = update`. Then bring up the application at least once. When the application starts up the schema will be updated to reflect the changes. You may then immediately bring the application back down and restore the `validate` setting.
+There are several database schema changes between previous versions and 1.9. You will need to upgrade your schema. The recommended configuration is for production instances of Vireo to use `jpa.ddl = validate`. This will ensure that a rogue process can not modify the database schema. However, when upgrading you will need to modify the `ddl` (Data Definition Language) setting at least once, to: `jpa.ddl = update`. Then bring up the application at least once. When the application starts up the schema will be updated to reflect the changes. You may then immediately bring the application back down and restore the `validate` setting.
 
-## Upgrade from 1.9.x to 2.0 -- _In Progress_ --
+## Upgrade from 1.9.x to 2.0
 
 The new dynamic committee member role system requires a migration step to preserve the roles of existing committee members. Run the following command *before* running the the newer Vireo:
 
@@ -55,3 +55,9 @@ The new dynamic committee member role system requires a migration step to preser
     -- Drop the old column
     alter table committee_member
         drop column chair;
+
+After running the schema updates above there are still additional schema changes that are handled by the application. Change the your `jpa.ddl` setting to `update` when you bring up the upgraded Vireo 2.0 for the first tame. Then after that change the `jpa.ddl` setting back to `validate`. 
+
+
+
+
