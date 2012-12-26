@@ -58,6 +58,26 @@ The new dynamic committee member role system requires a migration step to preser
 
 After running the schema updates above there are still additional schema changes that are handled by the application. Change the your `jpa.ddl` setting to `update` when you bring up the upgraded Vireo 2.0 for the first tame. Then after that change the `jpa.ddl` setting back to `validate`. 
 
+## Upgrade from 2.0 to 2.0.1
 
+Unfortunately there is a bug in 2.0 that prevents submissions from being deleted if they are referenced by saved filters. This is because of the foreign key constraints. This bug has been fixed, but requires significant changes to the search filter tables. When you upgrade these tables will need to be dropped, and then created. A big side effect of this is that all saved filters will be lost between the upgrade. Run the following SQL to remove the tables:
+
+    DROP TABLE search_filter;
+    DROP TABLE search_filter_colleges
+    DROP TABLE search_filter_degrees
+    DROP TABLE search_filter_departments
+    DROP TABLE search_filter_documenttypes
+    DROP TABLE search_filter_embargo_type
+    DROP TABLE search_filter_excluded_actionlogs
+    DROP TABLE search_filter_excluded_submissions
+    DROP TABLE search_filter_included_actionlogs
+    DROP TABLE search_filter_included_submissions
+    DROP TABLE search_filter_majors
+    DROP TABLE search_filter_person
+    DROP TABLE search_filter_semesters
+    DROP TABLE search_filter_states
+    DROP TABLE search_filter_text
+
+After running the drop table statements above, re-create the search filter tables by changing your `jpa.ddl` setting to `update` when you bring up the upgraded Vireo 2.0 for the first tame. Then after that change the `jpa.ddl` setting back to `validate`. 
 
 
