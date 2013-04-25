@@ -18,6 +18,7 @@ This is the installation guide for the [Vireo an Electronic Thesis and Dissertat
  4. **[Play! framework](http://www.playframework.org/)** 1.2.5 *(but not 2.x)*
   
   Vireo uses the Play! framework, which provides development framework and embedded webserver. [Download and install](http://www.playframework.org/download) Play 1.2.5. Uncompress the zip file and place in your path. Vireo does not yet support version 2.x of the Play Framework but we hope to migrate to this version in the future.
+  *Play 1.2.5 has a bug that does not delete temporary files. There is a bash script sitting in the Vireo's root directory (clean-temp.sh) that your system admin can use with a cron job to clear out the temporary files.
 
 
 ## Installation ##
