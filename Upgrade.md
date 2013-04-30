@@ -78,6 +78,8 @@ Unfortunately there is a bug in 2.0 that prevents submissions from being deleted
     DROP TABLE IF EXISTS search_filter_semesters;
     DROP TABLE IF EXISTS search_filter_states;
     DROP TABLE IF EXISTS search_filter_text;
+    DROP TABLE IF EXISTS search_filter_assignees;
+    DROP TABLE IF EXISTS search_filter_embargos;
     DROP TABLE IF EXISTS search_filter;
     
     -- Drop duplicate email templates
