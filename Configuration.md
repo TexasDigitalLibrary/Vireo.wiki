@@ -153,7 +153,7 @@ You may also have multiple enabled and visible authentication modules. When this
   - **affiliation**: department, degree, major.
   - **contact**: permanent and current phone, address, and email.
   
-### Secrete Key ###
+### Secret Key ###
 
 - `application.secret`
 
