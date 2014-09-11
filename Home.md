@@ -4,7 +4,7 @@ Vireo provides students the ability to submit their digital theses and dissertat
 
 ### Getting Started  ###
 
-- [Get Play Framework 1.3.x](https://github.com/playframework/play1/tree/1.3.x) for Vireo 2.0.8+
+- [Get Play Framework 1.3.x](https://github.com/TexasDigitalLibrary/play1/releases) for Vireo 2.0.8+
 - [[Install]] Vireo
 - [[Configuration]]
 - [[Customizing Export Formats]]
