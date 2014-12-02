@@ -10,7 +10,6 @@
 ***
 ###### Documentation
 * [Doxygen Software Documentation](https://texasdigitallibrary.github.io/Vireo/docs/html/index.html)
-* [[Technical Documentation|3.x-techdoc]]
 
 ###### Getting Started
 * [[Installation|3.x-installation]]
