@@ -12,8 +12,8 @@
 * [Doxygen Software Documentation](https://texasdigitallibrary.github.io/Vireo/docs/html/index.html)
 
 ###### Getting Started
-* [[Installation|3.x-installation]]
-* [[Configuration|3.x-configure]]
+* [[Installation|3.0.x-RC3-installation]]
+* [[Configuration|3.0.x-RC3-configure]]
 
 ***
 ##### Getting Help
