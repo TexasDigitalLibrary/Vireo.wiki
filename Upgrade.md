@@ -95,4 +95,9 @@ After running the drop table statements above, re-create the search filter table
   * Modify `application.conf` to match your previous settings
    * **Please note** that `mail.from` and `mail.replyto` options are no longer there (they are configured in the web UI now) and that there are a few new configuration options compared to Vireo 2.x
   * Make sure your `attachments.path` `index.path` and `deposits.path` are accessible by Vireo
+  * Remove old pre-compiled files and dependencies:
+   * `rm -rf tmp/ modules/ lib/`
+  * Re-sync the dependencies using the new play framework and vireo code
+   * `// Download library dependencies`
+   * `play dependencies --sync --clearcache --%test`
   * Start Vireo; then in a browser: log in, go to Admin->System links and delete & re-build the index.
