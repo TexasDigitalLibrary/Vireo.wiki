@@ -88,4 +88,11 @@ Unfortunately there is a bug in 2.0 that prevents submissions from being deleted
 
 After running the drop table statements above, re-create the search filter tables by changing your `jpa.ddl` setting to `update` when you bring up the upgraded Vireo 2.0 for the first tame. Then after that change the `jpa.ddl` setting back to `validate`. 
 
-
+## Upgrade from 2.0.x to 3.0.x-RC3
+ * Make sure you are upgrading the play framework to 1.3.x since Vireo 3.0.x is not compatible with play frameworks 1.2.x or 2.x. You can find our fork's release of play framework 1.3.x-RC [here](https://github.com/TexasDigitalLibrary/play1/releases)
+ * The upgrade process from 2.0.x to 3.0.x is simple since the schema changes are taken care of by JPA when vireo is started with `jpa.ddl` set to `update`.
+  * Unzip the new release's source code in a new directory (or use git to bring your server's Vireo directory up to date with TAG [v3.0.x-RC3](https://github.com/TexasDigitalLibrary/Vireo/releases/tag/v3.0.x-RC3))
+  * Modify `application.conf` to match your previous settings
+   * **Please note** that `mail.from` and `mail.replyto` options are no longer there (they are configured in the web UI now) and that there are a few new configuration options compared to Vireo 2.x
+  * Make sure your `attachments.path` `index.path` and `deposits.path` are accessible by Vireo
+  * Start Vireo; then in a browser: log in, go to Admin->System links and delete & re-build the index.
