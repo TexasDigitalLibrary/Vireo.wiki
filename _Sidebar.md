@@ -1,7 +1,7 @@
 ##### Vireo 1.x-2.x Documentation
 ***
 ###### Getting Started
-- [Get Play Framework 1.3.x](https://github.com/TexasDigitalLibrary/play1/releases) **for Vireo 2.0.8+**
+- [Get Play Framework 1.3.0](https://github.com/TexasDigitalLibrary/play1/releases) **for Vireo 2.0.8+**
 - [[Install]] Vireo
 - [[Configuration]]
 - [[Customizing Export Formats]]
@@ -12,8 +12,8 @@
 * [Doxygen Software Documentation](https://texasdigitallibrary.github.io/Vireo/docs/html/index.html)
 
 ###### Getting Started
-* [[Installation|3.0.x-RC3-installation]]
-* [[Configuration|3.0.x-RC3-configure]]
+* [[Installation|3.0.0-installation]]
+* [[Configuration|3.0.0-configure]]
 
 ***
 ##### Getting Help
