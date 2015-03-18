@@ -13,7 +13,8 @@
 * [Doxygen Software Documentation](https://texasdigitallibrary.github.io/Vireo/docs/html/index.html)
 
 ###### Getting Started
-* [[Installation & Upgrade|3.0.0-installation]]
+* [[Installation|3.0.0-installation]]
+* [[Upgrade (from 2.0.x)|Upgrade#upgrade-from-20x-to-300]]
 * [[Configuration|3.0.0-configure]]
 
 ***
