@@ -104,3 +104,4 @@ After running the drop table statements above, re-create the search filter table
  * `// Download library dependencies`
  * `play dependencies --sync --clearcache --%test`
 8. Start Vireo; then in a browser: log in, go to Admin->System links and delete & re-build the index.
+9. **REMEMBER:** to clear your browser cookies, then log in to Vireo and re-build the Lucene index through the Admin->System user interface.
