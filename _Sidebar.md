@@ -14,7 +14,7 @@
 
 ###### Getting Started
 * [[Installation|3.0.0-installation]]
-* [[Upgrade (from 2.0.x)|Upgrade#upgrade-from-20x-to-300]]
+* [[Upgrade (from 2.0.x)|Upgrade#upgrade-from-20x-to-303]]
 * [[Configuration|3.0.0-configure]]
 
 ***
