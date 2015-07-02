@@ -106,7 +106,8 @@ After running the drop table statements above, re-create the search filter table
 7. Re-sync the dependencies using the new play framework and vireo code
  * `// Download library dependencies`
  * `play dependencies --sync --clearcache --%test`
-8. Start Vireo
-9. Run the DB data upgrade mentioned in the note above.
-10. In a browser: clear your browser cookies, log in to Vireo3, go to Admin->System links and delete & re-build the index.
-11. **LASTLY:** Verify that all embargoes have been successfully migrated from Vireo2 to Vireo3, then run the sql cleanup script located in **conf/sql/([postgresql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/postgresql/upgrade/vireo_2081_300_updgrade-cleaup.sql) | [mysql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/mysql/upgrade/vireo_2081_300_updgrade-cleanup.sql))/upgrade/vireo_2081_300_updgrade-cleanup.sql** 
+8. Make sure that 'jpa.ddl' is set to "update" in `application.conf` (you can change it to whatever you want after step 11)
+9. Start Vireo
+10. Run the DB data upgrade mentioned in the note above.
+11. In a browser: clear your browser cookies, log in to Vireo3, go to Admin->System links and delete & re-build the index.
+12. **LASTLY:** Verify that all embargoes have been successfully migrated from Vireo2 to Vireo3, then run the sql cleanup script located in **conf/sql/([postgresql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/postgresql/upgrade/vireo_2081_300_updgrade-cleaup.sql) | [mysql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/mysql/upgrade/vireo_2081_300_updgrade-cleanup.sql))/upgrade/vireo_2081_300_updgrade-cleanup.sql** 
