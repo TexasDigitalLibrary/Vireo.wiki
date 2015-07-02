@@ -94,6 +94,7 @@ After running the drop table statements above, re-create the search filter table
     There is a 2-step process to upgrade the database from Vireo 2.0.x to 3.0.3.
     1. With Vireo 2.0.x stopped: run the schema upgrade located in **conf/sql/([postgresql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/postgresql/upgrade/vireo_2081_300_updgrade-schema.sql) | [mysql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/mysql/upgrade/vireo_2081_300_updgrade-schema.sql))/upgrade/vireo_2081_300_updgrade-schema.sql**
     2. With Vireo 3.0.3 started (with `jpa.ddl` set to `update`): run the data upgrade located in **conf/sql/([postgresql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/postgresql/upgrade/vireo_2081_300_updgrade-data.sql) | [mysql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/mysql/upgrade/vireo_2081_300_updgrade-data.sql))/upgrade/vireo_2081_300_updgrade-data.sql**
+
 1. Stop Vireo 2.0.x
 2. Run the DB schema upgrade mentioned in the note above
 3. Unzip the new release's source code in a new directory (or use git to bring your server's Vireo directory up to date with TAG [v3.0.3](https://github.com/TexasDigitalLibrary/Vireo/releases/tag/v3.0.3))
