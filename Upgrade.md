@@ -106,7 +106,7 @@ After running the drop table statements above, re-create the search filter table
 7. Re-sync the dependencies using the new play framework and vireo code
  * `// Download library dependencies`
  * `play dependencies --sync --clearcache --%test`
-8. Make sure that 'jpa.ddl' is set to "update" in `application.conf` (you can change it to whatever you want after step 11)
+8. Make sure that `jpa.ddl` is set to `update` in `application.conf` (you can change it to whatever you want after step 11)
 9. Start Vireo
 10. Run the DB data upgrade mentioned in the note above.
 11. In a browser: clear your browser cookies, log in to Vireo3, go to Admin->System links and delete & re-build the index.
