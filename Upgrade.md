@@ -89,11 +89,13 @@ Unfortunately there is a bug in 2.0 that prevents submissions from being deleted
 After running the drop table statements above, re-create the search filter tables by changing your `jpa.ddl` setting to `update` when you bring up the upgraded Vireo 2.0 for the first tame. Then after that change the `jpa.ddl` setting back to `validate`. 
 
 ## Upgrade from 2.0.x to 3.0.3
-1. Make sure you are upgrading the play framework to 1.3.0 since Vireo 3.0.3 is not compatible with play frameworks 1.2.x or 2.x. You can find our fork's release of play framework 1.3.0 [here](https://github.com/TexasDigitalLibrary/play1/releases) OR you can get the official one from [here](https://github.com/playframework/play1/releases)
-2. The upgrade process from 2.0.x to 3.0.3 is a little broken since not all the schema changes are taken care of by JPA when vireo is started with `jpa.ddl` set to `update` because of a bug with Hibernate v4.2 that is used in Play 1.3.0.
+* Make sure you are upgrading the play framework to 1.3.0 since Vireo 3.0.3 is not compatible with play frameworks 1.2.x or 2.x. You can find our fork's release of play framework 1.3.0 [here](https://github.com/TexasDigitalLibrary/play1/releases) OR you can get the official one from [here](https://github.com/playframework/play1/releases)
+* The upgrade process from 2.0.x to 3.0.3 is a little broken since not all the schema changes are taken care of by JPA when vireo is started with `jpa.ddl` set to `update` because of a bug with Hibernate v4.2 that is used in Play 1.3.0.
     There is a 2-step process to upgrade the database from Vireo 2.0.x to 3.0.3.
     1. With Vireo 2.0.x stopped: run the schema upgrade located in **conf/sql/([postgresql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/postgresql/upgrade/vireo_2081_300_updgrade-schema.sql) | [mysql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/mysql/upgrade/vireo_2081_300_updgrade-schema.sql))/upgrade/vireo_2081_300_updgrade-schema.sql**
     2. With Vireo 3.0.3 started (with `jpa.ddl` set to `update`): run the data upgrade located in **conf/sql/([postgresql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/postgresql/upgrade/vireo_2081_300_updgrade-data.sql) | [mysql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/mysql/upgrade/vireo_2081_300_updgrade-data.sql))/upgrade/vireo_2081_300_updgrade-data.sql**
+1. Stop Vireo 2.0.x
+2. Run the DB schema upgrade mentioned in the note above
 3. Unzip the new release's source code in a new directory (or use git to bring your server's Vireo directory up to date with TAG [v3.0.3](https://github.com/TexasDigitalLibrary/Vireo/releases/tag/v3.0.3))
 4. Modify `application.conf` to match your previous settings
  * **Please note** that `mail.from` and `mail.replyto` options are no longer there (they are configured in the web UI now) and that there are a few new configuration options compared to Vireo 2.x
@@ -103,5 +105,7 @@ After running the drop table statements above, re-create the search filter table
 7. Re-sync the dependencies using the new play framework and vireo code
  * `// Download library dependencies`
  * `play dependencies --sync --clearcache --%test`
-8. Start Vireo; then in a browser: clear your browser cookies, log in to Vireo3, go to Admin->System links and delete & re-build the index.
-9. **LASTLY:** Verify that all embargoes have been successfully migrated from Vireo2 to Vireo3, then run the sql cleanup script located in **conf/sql/([postgresql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/postgresql/upgrade/vireo_2081_300_updgrade-cleaup.sql) | [mysql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/mysql/upgrade/vireo_2081_300_updgrade-cleanup.sql))/upgrade/vireo_2081_300_updgrade-cleanup.sql** 
+8. Start Vireo
+9. Run the DB data upgrade mentioned in the note above.
+10. In a browser: clear your browser cookies, log in to Vireo3, go to Admin->System links and delete & re-build the index.
+11. **LASTLY:** Verify that all embargoes have been successfully migrated from Vireo2 to Vireo3, then run the sql cleanup script located in **conf/sql/([postgresql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/postgresql/upgrade/vireo_2081_300_updgrade-cleaup.sql) | [mysql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/mysql/upgrade/vireo_2081_300_updgrade-cleanup.sql))/upgrade/vireo_2081_300_updgrade-cleanup.sql** 
