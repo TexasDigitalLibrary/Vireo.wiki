@@ -91,7 +91,7 @@ After running the drop table statements above, re-create the search filter table
 ## Upgrade from 2.0.x to 3.0.3
 * Make sure you are upgrading the play framework to 1.3.0 since Vireo 3.0.3 is not compatible with play frameworks 1.2.x or 2.x. You can find our fork's release of play framework 1.3.0 [here](https://github.com/TexasDigitalLibrary/play1/releases) OR you can get the official one from [here](https://github.com/playframework/play1/releases)
 * The upgrade process from 2.0.x to 3.0.3 is a little broken since not all the schema changes are taken care of by JPA when vireo is started with `jpa.ddl` set to `update` because of a bug with Hibernate v4.2 that is used in Play 1.3.0.
-    There is a 2-step process to upgrade the database from Vireo 2.0.x to 3.0.3.
+    There is a 2-step process to upgrade the database from Vireo 2.0.x to 3.0.3:
     1. With Vireo 2.0.x stopped: run the schema upgrade located in **conf/sql/([postgresql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/postgresql/upgrade/vireo_2081_300_updgrade-schema.sql) | [mysql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/mysql/upgrade/vireo_2081_300_updgrade-schema.sql))/upgrade/vireo_2081_300_updgrade-schema.sql**
     2. With Vireo 3.0.3 started (with `jpa.ddl` set to `update`): run the data upgrade located in **conf/sql/([postgresql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/postgresql/upgrade/vireo_2081_300_updgrade-data.sql) | [mysql](https://github.com/TexasDigitalLibrary/Vireo/blob/v3.0.3/conf/sql/mysql/upgrade/vireo_2081_300_updgrade-data.sql))/upgrade/vireo_2081_300_updgrade-data.sql**
 
