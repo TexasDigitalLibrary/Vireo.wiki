@@ -4,6 +4,8 @@ Vireo provides institutions with the capability to customize their workflows and
 
 Vireo 4, built using java and spring-boot, is both a technical and functional update from Vireo 3.
 
+Documents in this wiki (listed to the right) are out of date.  Updated documentation coming soon.  For now refer only to the documents in the master or 4.0.x branches.
+
 <!--
 Vireo is a turnkey Electronic Thesis and Dissertation (ETD) Management System developed by the Texas Digital Library that addresses all steps of the ETD process, from submission to publication to preservation. 
 
