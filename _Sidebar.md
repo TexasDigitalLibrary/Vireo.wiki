@@ -1,3 +1,4 @@
+<!--
 ##### Vireo 1.x-2.x Documentation
 ***
 ###### Getting Started
@@ -26,3 +27,4 @@
 ##### Contribute
 - [[Developers Guide]]
 - [[Working with Git]]
+-->
