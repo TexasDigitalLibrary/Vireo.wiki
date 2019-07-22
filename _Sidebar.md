@@ -1,5 +1,5 @@
-* [[Deployment|4.0.0-Vireo-Deployment]]
-
+* [[Deployment on Ubuntu|4.0.0-Vireo-Deployment-Ubuntu]]
+* [[Deployment on AWS|4.0.0-Vireo-Deployment-AWS]]
 <!--
 ##### Vireo 1.x-2.x Documentation
 ***
