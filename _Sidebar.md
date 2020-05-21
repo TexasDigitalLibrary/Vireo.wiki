@@ -1,6 +1,6 @@
 * [[Deployment on Ubuntu|4.0.0-Vireo-Deployment-Ubuntu]]
 * [[Deployment on AWS|4.0.0-Vireo-Deployment-AWS]]
-* [[Migration From Vireo3 For TDL Hosted ETDs|4.0.0-MigrationFromVireo3-TDL-Hosted]]
+* [[Migration From Vireo3 For TDL Hosted ETDs|4.0.0-Migration-From-Vireo3-For-TDL-Hosted-ETDs]]
 <!--
 ##### Vireo 1.x-2.x Documentation
 ***
